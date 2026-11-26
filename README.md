@@ -1,44 +1,83 @@
-# Customer Behavior Data Analyst Portfolio Project
+# Customer Shopping Behavior Analysis
 
-This project represents a complete, industry standard, end-to-end data analytics workflow, designed to mirror the real responsibilities of professional analysts in modern business environments. The project encompasses all critical stages of data analysis, from data preparation and modeling to insight generation, visualization, and reporting.
+An end-to-end analytics project on 3,900 retail purchases: data cleaning and feature engineering in **Python**, business analysis in **SQL (MySQL)**, and an interactive **Power BI** dashboard. The aim is to show which factors (discounts, subscriptions, shipping, reviews, demographics) drive spending and repeat purchases, and to turn that into marketing recommendations.
 
-## Project Overview
+## Business question
 
-The goal of this project is to simulate a corporate-grade end-to-end data analytics workflow, demonstrating the ability to translate raw data into strategic business intelligence by:
+> How can the company use its consumer shopping data to identify trends, improve customer engagement, and optimize marketing and product strategies?
 
-- **Data Preparation, Modeling & Exploratory Data Analysis (Python):** Clean and transform the raw dataset for analysis.
-- **Data Analysis (SQL):** Simulate business transactions, and run queries to extract insights on customer segments, loyalty, and purchase drivers.
-- **Visualization & Insights (Power BI):** Build an interactive dashboard that highlights key patterns and trends, enabling stakeholders to make data-driven decisions.
-- **Report and Presentation:** Write a clear project report summarizing your key findings and business recommendations. Prepare a presentation that visually communicates insights and actionable recommendations to stakeholders.
+The full brief is in `Business Problem  Document.pdf`.
 
-![Project Workflow](https://github.com/user-attachments/assets/8bbd5dc9-eb6c-40c1-8f19-c08b4107f654)
+## Dataset
 
-## How to Use This Project
+- 3,900 transactions, 18 columns
+- Customer: age, gender, location, subscription status
+- Purchase: item, category, amount, season, size, color
+- Behavior: discount applied, promo code used, previous purchases, purchase frequency, review rating, shipping type, payment method
 
-1. **Clone the repository**
+## Workflow
+
+**1. Python: cleaning and feature engineering** (`Customer_Shopping_Behavior_Analysis.ipynb`)
+- Filled 37 missing review ratings with the median rating of each product category
+- Renamed columns to snake_case
+- Added an `age_group` column by binning ages, and a `purchase_frequency_days` column
+- Found `promo_code_used` duplicated `discount_applied` and dropped it
+- Loaded the cleaned data into MySQL with SQLAlchemy
+
+**2. SQL: 10 business questions** (`customer_behavior_sql_queries.sql`)
+
+| # | Question |
+|---|---|
+| 1 | Revenue from male vs. female customers |
+| 2 | Customers who used a discount but still spent above average |
+| 3 | Top 5 products by average review rating |
+| 4 | Average spend with Standard vs. Express shipping |
+| 5 | Do subscribers spend more than non-subscribers? |
+| 6 | Products most dependent on discounts |
+| 7 | Segmenting customers into New, Returning, and Loyal |
+| 8 | Top 3 products in each category |
+| 9 | Are repeat buyers more likely to subscribe? |
+| 10 | Revenue by age group |
+
+Queries use CTEs, `CASE` segmentation, and window functions (`ROW_NUMBER() OVER (PARTITION BY ...)`).
+
+**3. Power BI: dashboard** of revenue, customer segments, and product and shipping trends for stakeholders.
+
+**4. Report**: findings and recommendations in `Customer Shopping Behavior Analysis.pdf`.
+
+## Key findings
+
+- **$233K total revenue** across 3,900 purchases; male customers account for about two-thirds of it ($158K vs. $75K), while average order value is about the same (~$60).
+- **Subscribers don't spend more per order** ($59.49 vs. $59.87), so the subscription program isn't lifting basket size.
+- **Express shipping orders are slightly larger** than Standard ($60.48 vs. $58.46).
+- **Most customers are loyal**: 3,116 have more than 10 previous purchases, 701 are returning, and only 83 are new.
+- **43% of purchases used a discount**, which makes discount dependence worth watching for margins.
+
+## Recommendations
+
+- Give subscribers exclusive benefits that grow order value, not just sign-ups
+- Use a loyalty program to move returning customers into the loyal segment
+- Review the discount policy to balance sales against margin
+- Feature top-rated and best-selling products in campaigns
+- Target marketing at the highest-revenue age groups and Express-shipping customers
+
+## Run it
+
 ```bash
-   git clone https://github.com/Rohitcvs/customer-trends-data-analysis-SQL-Python-PowerBI.git
-   cd customer-trends-data-analysis-SQL-Python-PowerBI
+git clone https://github.com/Rohitcvs/customer-trends-data-analysis-SQL-Python-PowerBI.git
+cd customer-trends-data-analysis-SQL-Python-PowerBI
+pip install pandas sqlalchemy pymysql jupyter
 ```
 
-2. **Open Customer_Shopping_Behavior_Analysis.ipynb notebook**
+1. Create a MySQL database named `customer_behavior`.
+2. Set your database credentials as environment variables (the notebook reads them, so no password is stored in the code):
+   ```bash
+   export MYSQL_USER=root
+   export MYSQL_PASSWORD=your_password
+   ```
+3. Run `Customer_Shopping_Behavior_Analysis.ipynb` to clean the data and load it into MySQL.
+4. Run the queries in `customer_behavior_sql_queries.sql`.
 
-   This file contains:
-   - Data Import
-   - Data exploration
-   - Data cleaning
-   - Connection to SQL Database
+## Tech stack
 
-3. **Load the data from Python notebook into MySQL/PostgreSQL/MS SQL Server**
-   - Create a database in SQL
-   - Run Python code to load data into SQL database
-   - Open **customer_behavior_sql_queries.sql**
-   - Answer Business Questions using SQL Queries
-  
-4. **Connect the SQL Database to Power BI**
-   - Open **customer_behavior_dashboard.pbix**
-   - Create interactive dashboard in Power BI
-
-5. **Create Project Report and Presentation**
-   - Create project report
-   - Build presentation deck using Gamma AI
+Python (pandas, SQLAlchemy), MySQL, Power BI, Jupyter
