@@ -45,6 +45,13 @@ Queries use CTEs, `CASE` segmentation, and window functions (`ROW_NUMBER() OVER 
 
 **4. Report**: findings and recommendations in `Customer Shopping Behavior Analysis.pdf`.
 
+
+**5. Excel what-if model and recommendation deck** (`what-if-analysis/`)
+- `Discount_Policy_What_If_Model.xlsx`: an Excel model, built with live formulas on the 3,900 purchases, that compares three discount policies (current, subscriber-only, no discounts) on revenue and gross profit. Gross margin, discount depth and customer retention are editable inputs; a sensitivity table shows the profit change across discount depths and retention rates, and a break-even cell gives the retention needed for removing a discount to pay off.
+- `Discount_Policy_Recommendation.pptx`: a 5-slide deck presenting the findings and a recommendation to leadership.
+- Result at the default assumptions (40% margin, 10% discount depth, 80% / 70% retention): subscriber-only discounts raise gross profit by about $817 (+0.9%), while removing all discounts lowers it by about $575. Removing a discount pays off only if at least 75% of those orders still happen at full price.
+- The dataset has no costs or discount sizes, so these inputs are assumptions; the model shows direction and break-even points, not forecasts.
+
 ## Key findings
 
 - **$233K total revenue** across 3,900 purchases; male customers account for about two-thirds of it ($158K vs. $75K), while average order value is about the same (~$60).
@@ -80,4 +87,4 @@ pip install pandas sqlalchemy pymysql jupyter
 
 ## Tech stack
 
-Python (pandas, SQLAlchemy), MySQL, Power BI, Jupyter
+Python (pandas, SQLAlchemy), MySQL, Power BI, Jupyter, Excel, PowerPoint
