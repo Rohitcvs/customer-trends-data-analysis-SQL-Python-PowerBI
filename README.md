@@ -2,6 +2,8 @@
 
 An end-to-end analytics project on 3,900 retail purchases: data cleaning and feature engineering in **Python**, business analysis in **SQL (MySQL)**, and an interactive **Power BI** dashboard. The aim is to show which factors (discounts, subscriptions, shipping, reviews, demographics) drive spending and repeat purchases, and to turn that into marketing recommendations.
 
+![Customer Behavior Dashboard in Power BI](images/powerbi_dashboard.png)
+
 ## Business question
 
 > How can the company use its consumer shopping data to identify trends, improve customer engagement, and optimize marketing and product strategies?
@@ -26,6 +28,8 @@ The full brief is in `Business Problem  Document.pdf`.
 
 **2. SQL: 10 business questions** (`customer_behavior_sql_queries.sql`)
 
+The queries are written for MySQL, which the notebook loads into. The screenshots in the report PDF come from an earlier run of the same analysis in PostgreSQL, so the results match.
+
 | # | Question |
 |---|---|
 | 1 | Revenue from male vs. female customers |
@@ -41,7 +45,7 @@ The full brief is in `Business Problem  Document.pdf`.
 
 Queries use CTEs, `CASE` segmentation, and window functions (`ROW_NUMBER() OVER (PARTITION BY ...)`).
 
-**3. Power BI: dashboard** of revenue, customer segments, and product and shipping trends for stakeholders.
+**3. Power BI: dashboard** of revenue, customer segments, and product and shipping trends for stakeholders, with slicers for subscription status, gender, category and shipping type (shown above).
 
 **4. Report**: findings and recommendations in `Customer Shopping Behavior Analysis.pdf`.
 
