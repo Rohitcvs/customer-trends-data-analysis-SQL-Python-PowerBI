@@ -45,7 +45,10 @@ The queries are written for MySQL, which the notebook loads into. The screenshot
 
 Queries use CTEs, `CASE` segmentation, and window functions (`ROW_NUMBER() OVER (PARTITION BY ...)`).
 
-**3. Power BI: dashboard** of revenue, customer segments, and product and shipping trends for stakeholders, with slicers for subscription status, gender, category and shipping type (shown above).
+**3. Power BI: dashboard** of revenue, customer segments, and product and shipping trends for stakeholders, with slicers for subscription status, gender, category and shipping type (shown above). It's in `dashboard/`:
+- `Customer_Behavior_Dashboard.pbix`: open this in Power BI Desktop. The data is included, so it works without any setup.
+- `CustomerBehavior.pbip`: the same dashboard as a source-controlled Power BI project (report in `CustomerBehavior.Report/`, TMDL semantic model in `CustomerBehavior.SemanticModel/`). It loads `customer_shopping_behavior.csv`; if you clone the repo to a different folder, update the `CsvPath` parameter (Transform data → Edit parameters) and click Refresh.
+- Like the notebook, the model fills the 37 missing review ratings with their category's median and groups ages into quartiles: Young Adult (18–31), Adult (32–44), Middle-aged (45–57) and Senior (58–70).
 
 **4. Report**: findings and recommendations in `Customer Shopping Behavior Analysis.pdf`.
 

@@ -1,0 +1,5 @@
+expression CsvPath = "C:\Users\venka\Documents\customer-trends-data-analysis-SQL-Python-PowerBI\customer_shopping_behavior.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: df52dc3c-c1cb-43e3-85bb-a95e9df245d3
+
+	annotation PBI_ResultType = Text
+
