@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: shopping_raw
+    description: The original CSV, loaded as is by load_raw.sh.
+    tables:
+      - name: purchases
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+
+models:
+  - name: stg_purchases
+    description: One row per purchase, renamed and cleaned. Missing ratings are filled with the category's median.
+    columns:
+      - name: customer_id
+        description: Each customer has exactly one purchase in this dataset, so this is also the purchase key.
+        data_tests: [unique, not_null]
+      - name: age_group
+        description: Age quartile (18-31, 32-44, 45-57, 58-70).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Young Adult, Adult, Middle-aged, Senior]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Clothing, Accessories, Footwear, Outerwear]
+      - name: purchase_amount
+        description: Purchase amount in US dollars.
+        data_tests: [not_null]
+      - name: review_rating
+        data_tests: [not_null]
+      - name: is_rating_filled
+        description: True when the original rating was missing.

@@ -1,0 +1,24 @@
+name: dbt
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt_bigquery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "dbt-core>=1.11,<1.12" "dbt-bigquery>=1.11,<1.13"
+      # Checks the models, tests and docs without connecting to BigQuery
+      - run: dbt parse --profiles-dir .
+        env:
+          GCP_PROJECT: ci
