@@ -1,0 +1,12 @@
+# Signs in with your own Google account, so there are no keys here.
+customer_shopping:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: shopping
+      location: US
+      threads: 4
+      maximum_bytes_billed: 100000000 # stops any query that would read more than 100 MB

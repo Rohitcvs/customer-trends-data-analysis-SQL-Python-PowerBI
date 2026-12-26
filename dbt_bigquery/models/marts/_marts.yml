@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fct_purchases
+    description: One row per purchase, with its customer segment. Every other mart is built from this table.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_purchases')
+                field: customer_id
+      - name: customer_segment
+        description: New (1 previous purchase), Returning (2-10) or Loyal (more than 10).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [New, Returning, Loyal]
+
+  - name: mart_category_sales
+    description: Sales, ratings and discount use for each category.
+    columns:
+      - name: category
+        data_tests: [unique, not_null]
+      - name: discount_rate
+        description: Share of purchases that used a discount, from 0 to 1.
+      - name: revenue_share
+        description: Category revenue divided by total revenue, from 0 to 1.
+
+  - name: mart_product_sales
+    description: Sales, ratings and discount use for each product, with its rank inside the category.
+    columns:
+      - name: item_purchased
+        data_tests: [unique, not_null]
+      - name: category_rank
+        description: 1 is the most purchased product in the category.
+        data_tests: [not_null]
+
+  - name: mart_customer_segments
+    description: Sales for each combination of customer segment, age group and subscription status.
+    columns:
+      - name: segment_key
+        data_tests: [unique, not_null]
